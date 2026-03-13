@@ -15,10 +15,27 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.http import HttpRequest
+from django.http import JsonResponse
 from django.urls import path, include
 
+def index(_request: HttpRequest) -> JsonResponse:
+    return JsonResponse(
+        {
+            "status": "ok",
+            "endpoints": {
+                "admin": "/admin/",
+                "auth": "/api/auth/",
+                "vendor": "/api/vendor/",
+                "scheduling": "/api/scheduling/",
+            },
+        }
+    )
+
 urlpatterns = [
+    path("", index),
     path("admin/", admin.site.urls),
     path("api/auth/", include("car_wash.apps.authentication.urls")),
     path("api/vendor/", include("car_wash.apps.vendor.urls")),
+    path("api/scheduling/", include("car_wash.apps.scheduling.urls")),
 ]
